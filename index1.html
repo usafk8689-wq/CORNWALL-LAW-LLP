@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@Cornwall Law LLP — Family Lawyers in Truro, Cornwall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══ RESET ═══ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#0B0D63; --navy-mid:#0D0F70; --navy-light:#1215A0;
+  --gold:#D11D42; --gold-light:#E52A51; --gold-pale:rgba(209,29,66,0.13);
+  --white:#fff; --off-white:#F2F0EA; --stone:#F8F7F4;
+  --text-dark:#0F1923; --text-mid:#374151; --text-muted:#6B7280;
+  --border:#E5E2DC;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --r:14px; --ease:.22s ease;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);color:var(--text-dark);background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;}
+
+/* ══ PRELOADER ══ */
+#preloader{
+  position:fixed;inset:0;z-index:9999;background:var(--navy);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;
+  transition:opacity 1s cubic-bezier(.4,0,.2,1), visibility 1s ease;
+}
+#preloader.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+.pre-logo{
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+  opacity:0;transform:translateY(12px);
+  animation:preLogoIn .7s cubic-bezier(.22,1,.36,1) .1s both;
+}
+@keyframes preLogoIn{to{opacity:1;transform:none;}}
+.pre-logo img{
+  height:54px;width:auto;
+  filter:brightness(0) invert(1);
+  /* Don't fade — just show once loaded */
+}
+.pre-name{
+  font-family:var(--serif);font-size:30px;font-weight:600;
+  color:var(--white);letter-spacing:.02em;
+  opacity:0;animation:preLogoIn .6s ease .4s both;
+}
+.pre-sub{
+  font-family:var(--sans);font-size:10px;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.32);
+  opacity:0;animation:preLogoIn .6s ease .55s both;
+}
+.pre-bar-wrap{
+  width:220px;height:2px;background:rgba(255,255,255,.1);
+  border-radius:2px;overflow:hidden;
+  opacity:0;animation:preLogoIn .4s ease .65s both;
+}
+.pre-bar-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  border-radius:2px;
+  transition:width .12s linear;
+}
+
+/* ══ SCROLL PROGRESS ══ */
+#sprogress{position:fixed;top:0;left:0;right:0;height:2px;z-index:300;pointer-events:none;}
+#sprogress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width .08s linear;}
+
+/* ══ CURSOR GLOW ══ */
+#cglow{pointer-events:none;position:fixed;z-index:100;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(209,29,66,.065) 0%,transparent 70%);transform:translate(-50%,-50%);opacity:0;transition:opacity .5s ease;will-change:transform;}
+
+/* ══ SCROLL REVEAL ══ */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  /* Long, very smooth ease — like oil on glass */
+  transition:
+    opacity 1.1s cubic-bezier(.16,1,.3,1),
+    transform 1.1s cubic-bezier(.16,1,.3,1);
+}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+/* Base delays — JS adds per-element inline delays on top of these */
+.rd1{transition-delay:.05s;}
+.rd2{transition-delay:.15s;}
+.rd3{transition-delay:.25s;}
+.rd4{transition-delay:.35s;}
+.rd5{transition-delay:.45s;}
+.rd6{transition-delay:.55s;}
+
+/* ══ NAV SCROLLED ══ */
+.nav.scrolled{background:rgba(13,30,61,1);box-shadow:0 4px 28px rgba(0,0,0,.22);border-bottom-color:rgba(209,29,66,.25);}
+
+/* ══ RIPPLE ══ */
+.btn{position:relative;overflow:hidden;}
+.ripple-el{position:absolute;border-radius:50%;background:rgba(255,255,255,.25);transform:scale(0);animation:ripple .55s linear;pointer-events:none;}
+@keyframes ripple{to{transform:scale(4);opacity:0;}}
+
+/* ══ IMG FADE IN ══ */
+.fi{opacity:0;transition:opacity 1s cubic-bezier(.22,1,.36,1);}
+.fi.loaded{opacity:1;}
+
+/* ══ CARD GOLD ACCENT ══ */
+.pcard{border-left:3px solid transparent;transition:transform .25s ease,box-shadow .25s ease,border-left-color .25s ease;}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(13,30,61,.1);border-left-color:var(--gold);}
+.wcard{border-left:3px solid transparent;transition:box-shadow .25s ease,border-left-color .25s ease;}
+.wcard:hover{box-shadow:0 8px 28px rgba(13,30,61,.07);border-left-color:var(--gold);}
+
+/* parallax removed — was causing scroll jank */
+
+/* ═══ CONTAINER ═══ */
+.container{max-width:1180px;margin:0 auto;padding:0 48px;}
+/* Offset for fixed nav on anchor scroll */
+section[id], div[id]{scroll-margin-top:72px;}
+/* content width = 1180 - 96px padding = 1084px actual content */
+
+/* ═══ EYEBROW PILLS ═══ */
+/* style-a: pill with full border-radius (hero) */
+.pill-a{
+  display:inline-flex;align-items:center;
+  font-family:var(--sans);font-size:10.5px;font-weight:700;
+  letter-spacing:0.13em;text-transform:uppercase;
+  padding:5px 13px;border-radius:100px;
+}
+/* style-b: flat left-bottom corner — navy bg (About Us uses GOLD fill) */
+.pill-b{
+  display:inline-flex;align-items:center;
+  font-family:var(--sans);font-size:10.5px;font-weight:700;
+  letter-spacing:0.13em;text-transform:uppercase;
+  padding:5px 14px;
+  border-radius:100px 100px 100px 0;
+}
+.pill-gold{background:var(--gold);color:var(--navy);}
+.pill-navy{background:var(--navy);color:var(--white);}
+.pill-outline{background:transparent;color:rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.18);}
+.pill-lite{background:var(--white);color:var(--text-mid);border:1px solid var(--border);}
+
+/* ═══ BUTTONS ═══ */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--sans);font-size:14px;font-weight:600;
+  padding:11px 26px;border-radius:100px;
+  cursor:pointer;border:none;transition:all var(--ease);white-space:nowrap;
+}
+.btn-gold{background:var(--gold);color:var(--navy);}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-1px);box-shadow:0 8px 24px rgba(209,29,66,.28);}
+.btn-outline-w{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.35);}
+.btn-outline-w:hover{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.07);}
+.btn-card{background:var(--gold);color:var(--navy);font-size:13px;padding:9px 20px;}
+.btn-card:hover{background:var(--gold-light);}
+.btn-ghost{background:transparent;color:var(--text-mid);border:1.5px solid var(--border);font-size:13px;padding:9px 20px;}
+.btn-ghost:hover{border-color:var(--text-mid);}
+
+/* ═══════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(13,30,61,.96);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(209,29,66,.1);
+}
+.nav-inner{
+  max-width:1180px;margin:0 auto;padding:0 48px;
+  height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.nav-logo{display:flex;align-items:center;gap:0;flex-shrink:0;}
+.nav-logo img{height:40px;width:auto;display:block;}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none;}
+.nav-links a{font-size:13.5px;font-weight:500;color:rgba(255,255,255,.72);transition:color var(--ease);}
+.nav-links a:hover{color:var(--white);}
+.nav-actions{display:flex;align-items:center;gap:14px;flex-shrink:0;}
+.nav-signin{font-size:13.5px;font-weight:500;color:rgba(255,255,255,.55);background:none;border:none;cursor:pointer;font-family:var(--sans);}
+.nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.nav-burger span{display:block;width:22px;height:2px;background:rgba(255,255,255,.8);border-radius:2px;transition:all .3s ease;}
+/* burger animation */
+.nav-burger.is-open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-burger.is-open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.nav-burger.is-open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* mobile drawer */
+.nav-drawer{
+  position:fixed;top:58px;left:0;right:0;z-index:199;
+  background:var(--navy-mid);border-top:1px solid rgba(255,255,255,.06);
+  transform:translateY(-10px);opacity:0;pointer-events:none;
+  transition:transform .32s cubic-bezier(.4,0,.2,1), opacity .28s ease;
+  padding:0;
+}
+.nav-drawer.is-open{transform:translateY(0);opacity:1;pointer-events:all;}
+.nav-drawer a{
+  display:block;font-size:15px;font-weight:500;color:rgba(255,255,255,.78);
+  padding:14px 15px;border-bottom:1px solid rgba(255,255,255,.05);
+  transition:color var(--ease), background var(--ease);
+}
+.nav-drawer a:hover{background:rgba(255,255,255,.04);color:var(--white);}
+.nav-drawer .drawer-cta{padding:16px 15px 22px;border-top:1px solid rgba(255,255,255,.08);}
+.nav-drawer .drawer-cta .btn{width:100%;justify-content:center;}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero{
+  min-height:100vh;background:var(--navy);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:120px 48px 80px;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 55% at 50% 15%,rgba(209,29,66,.07) 0%,transparent 65%);
+  pointer-events:none;
+}
+/* Hero inner text: 80% of container width (1180px container → 80% = 944px) */
+.hero-content{
+  width:80%;max-width:944px;
+  display:flex;flex-direction:column;align-items:center;
+}
+.hero-eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(209,29,66,.9);margin-bottom:22px;
+}
+.hero h1{
+  font-family:var(--serif);font-size:60px;
+  font-weight:600;line-height:1.06;color:var(--white);
+  margin-bottom:22px;
+}
+.hero-sub{
+  font-size:16px;line-height:1.75;color:rgba(255,255,255,.5);
+  max-width:450px;margin-bottom:40px;
+}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:64px;}
+/* Hero images: 80% of container */
+.hero-imgs{
+  display:grid;width:80%;max-width:944px;
+  grid-template-columns:66fr 34fr;gap:14px;
+}
+.hero-img{
+  border-radius:var(--r);overflow:hidden;background:var(--navy-light);
+  /* Container stays visible always */
+}
+.hero-img img{
+  width:100%;height:100%;object-fit:cover;
+  opacity:0;
+  transition:opacity 1.2s cubic-bezier(.22,1,.36,1);
+  /* hi-visible added by JS after preloader dismisses */
+}
+.hero-img img.hi-visible{opacity:1;}
+.hero-img:first-child{height:320px;}
+.hero-img:last-child{height:320px;}
+
+/* ═══════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════ */
+.about{padding:96px 0;background:var(--white);}
+/* 80% of container (1180px) = 944px, but only on desktop */
+.about-inner{text-align:center;width:80%;max-width:944px;margin:0 auto;}
+.about-inner h2{
+  font-family:var(--serif);font-size:clamp(34px,4vw,52px);
+  font-weight:600;color:var(--text-dark);margin-bottom:22px;line-height:1.1;margin-top:18px;
+}
+.about-text{font-size:16px;line-height:1.8;color:var(--text-mid);margin-bottom:52px;max-width:720px;margin-left:auto;margin-right:auto;}
+.about-text strong{color:var(--text-dark);font-weight:700;}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.astat{
+  border-radius:var(--r);padding:10px 20px;
+  display:flex;align-items:center;gap:16px;
+}
+.astat-gold{background:var(--gold);}
+.astat-dark1{background:var(--navy);}
+.astat-dark2{background:var(--navy-mid);}
+.astat-icon{
+  width:48px;height:48px;border-radius:10px;flex-shrink:0;
+  background:rgba(255,255,255,0.9);
+  display:flex;align-items:center;justify-content:center;
+}
+.astat-icon svg{width:24px;height:24px;}
+.astat-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-bottom:3px;}
+.astat-value{font-family:var(--serif);font-size:38px;font-weight:700;line-height:1;}
+.astat-gold .astat-label,.astat-gold .astat-value{color:var(--navy);}
+.astat-dark1 .astat-label,.astat-dark1 .astat-value,
+.astat-dark2 .astat-label,.astat-dark2 .astat-value{color:var(--white);}
+
+/* ═══════════════════════════════════════
+   PRACTICE AREAS
+═══════════════════════════════════════ */
+.practice{padding:96px 0;background:var(--off-white);}
+.practice-hdr{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px;gap:20px;}
+.practice-hdr h2{
+  font-family:var(--serif);font-size:clamp(30px,3.5vw,46px);
+  font-weight:600;color:var(--text-dark);line-height:1.1;margin-top:14px;
+}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.pcard{
+  background:var(--white);border-radius:var(--r);overflow:hidden;
+  border:1px solid var(--border);
+  transition:transform var(--ease),box-shadow var(--ease);
+  display:flex;flex-direction:column;
+}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(13,30,61,.1);}
+.pcard-img{height:210px;overflow:hidden;background:var(--navy-light);}
+.pcard-img img{width:100%;height:100%;object-fit:cover;opacity:.8;transition:opacity .3s;}
+.pcard:hover .pcard-img img{opacity:.95;}
+.pcard-body{padding:24px;flex:1;display:flex;flex-direction:column;}
+.pcard-body h3{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--text-dark);margin-bottom:9px;line-height:1.2;}
+.pcard-body p{font-size:13.5px;line-height:1.6;color:var(--text-muted);margin-bottom:14px;}
+.pcard-kp{list-style:none;margin-bottom:20px;flex:1;}
+.pcard-kp li{
+  font-size:13px;color:var(--text-mid);padding:2px 0;
+  display:flex;align-items:center;gap:9px;line-height:1.4;
+}
+.pcard-kp li::before{
+  content:'';width:7px;height:7px;border-radius:50%;
+  background:var(--gold);flex-shrink:0;
+}
+.pcard-actions{display:flex;gap:10px;}
+
+/* ═══════════════════════════════════════
+   WHY / WHAT WE DO
+═══════════════════════════════════════ */
+.why{padding:96px 0;background:var(--white);}
+.why-inner{display:grid;grid-template-columns:1fr 1.2fr;gap:72px;align-items:center;}
+.why-left h2{
+  font-family:var(--serif);font-size:clamp(30px,3.5vw,44px);
+  font-weight:600;line-height:1.15;color:var(--text-dark);margin-bottom:18px;margin-top:14px;
+}
+.why-left p{font-size:14.5px;line-height:1.8;color:var(--text-muted);}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.wcard{
+  background:var(--stone);border-radius:var(--r);
+  padding:28px 24px;border:1px solid var(--border);
+  transition:box-shadow var(--ease);
+}
+.wcard:hover{box-shadow:0 8px 28px rgba(13,30,61,.07);}
+.wcard-icon{margin-bottom:16px;}
+.wcard-icon svg{width:28px;height:28px;}
+.wcard h3{font-size:15px;font-weight:600;color:var(--text-dark);margin-bottom:8px;}
+.wcard p{font-size:13px;line-height:1.65;color:var(--text-muted);}
+
+/* ═══════════════════════════════════════
+   FEATURES
+═══════════════════════════════════════ */
+.features{padding:96px 0;background:var(--off-white);}
+.features-inner{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start;}
+.features-left{position:sticky;top:80px;}
+.features-left h2{
+  font-family:var(--serif);font-size:clamp(30px,3.5vw,44px);
+  font-weight:600;line-height:1.15;color:var(--text-dark);margin-bottom:18px;margin-top:14px;
+}
+.features-left h2 em{font-style:normal;color:var(--gold);}
+.features-left p{font-size:14.5px;line-height:1.8;color:var(--text-muted);}
+.flist{display:flex;flex-direction:column;gap:8px;}
+.fitem{
+  background:var(--white);border-radius:var(--r);
+  padding:20px 24px;display:flex;align-items:flex-start;gap:18px;
+  border:1px solid var(--border);transition:background var(--ease);cursor:default;
+}
+.fitem:hover{background:var(--stone);}
+.fitem-icon{
+  width:40px;height:40px;border-radius:9px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  /* No background — icon only like reference */
+}
+.fitem-icon svg{width:26px;height:26px;stroke:var(--text-muted);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.fitem-text h4{font-size:14.5px;font-weight:600;color:var(--text-dark);margin-bottom:4px;}
+.fitem-text p{font-size:13px;line-height:1.6;color:var(--text-muted);}
+
+/* ═══════════════════════════════════════
+   TEAM
+═══════════════════════════════════════ */
+.team{padding:96px 0;background:var(--navy);}
+.team-hdr{text-align:center;margin-bottom:56px;}
+.team-hdr h2{
+  font-family:var(--serif);font-size:clamp(32px,4vw,52px);
+  font-weight:600;color:var(--white);margin-bottom:14px;margin-top:18px;line-height:1.1;
+}
+.team-hdr p{font-size:15px;color:rgba(255,255,255,.45);max-width:500px;margin:0 auto;line-height:1.7;}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.tmem{}
+.tmem-photo{
+  width:100%;aspect-ratio:3/4;overflow:hidden;
+  border-radius:var(--r);margin-bottom:16px;background:var(--navy-light);
+}
+.tmem-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .4s ease;}
+.tmem:hover .tmem-photo img{transform:scale(1.04);}
+.tmem-role{font-size:10.5px;font-weight:700;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;}
+.tmem-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px;}
+.tmem-name{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--white);line-height:1.2;}
+.tmem-links{display:flex;gap:6px;flex-shrink:0;margin-top:2px;}
+.tmem-link{
+  width:30px;height:30px;border-radius:7px;
+  background:rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background var(--ease);
+}
+.tmem-link:hover{background:var(--gold);}
+.tmem-link svg{width:13px;height:13px;fill:rgba(255,255,255,.5);transition:fill var(--ease);}
+.tmem-link:hover svg{fill:var(--navy);}
+.tmem-specs{font-size:12.5px;color:rgba(255,255,255,.4);line-height:1.55;}
+
+/* ═══════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════ */
+.testi{padding:96px 0;background:var(--white);}
+.testi-hdr{text-align:center;margin-bottom:52px;}
+.testi-hdr h2{
+  font-family:var(--serif);font-size:clamp(30px,4vw,50px);
+  font-weight:600;color:var(--text-dark);margin-bottom:14px;margin-top:18px;line-height:1.15;
+  max-width:520px;margin-left:auto;margin-right:auto;
+}
+.testi-hdr p{font-size:14.5px;color:var(--text-muted);max-width:420px;margin:0 auto;}
+/* slider */
+.testi-slider-wrap{
+  position:relative;overflow:hidden;margin-bottom:36px;
+  cursor:grab;
+  /* show partial 3rd card: mask right edge softly */
+}
+.testi-slider{
+  display:flex;gap:18px;
+  transition:transform .55s cubic-bezier(.4,0,.2,1);
+  cursor:grab;user-select:none;will-change:transform;
+}
+.testi-slider.is-dragging{transition:none;cursor:grabbing;}
+/* Desktop: each card = 47% so 2 full + 6% of 3rd showing */
+.tcard{
+  background:var(--stone);border-radius:var(--r);
+  padding:30px 28px;border:1px solid var(--border);
+  flex:0 0 calc(47% - 9px);min-width:calc(47% - 9px);
+  opacity:1;pointer-events:all;
+  transition:opacity .3s ease;
+}
+.tcard-quote{
+  font-family:var(--serif);font-size:17px;font-style:italic;
+  line-height:1.65;color:var(--text-dark);margin-bottom:24px;
+}
+.tcard-author{display:flex;align-items:center;justify-content:space-between;}
+.tcard-info{}
+.tcard-name{font-size:14px;font-weight:600;color:var(--text-dark);margin-bottom:2px;}
+.tcard-title{font-size:12px;color:var(--text-muted);}
+.tcard-li{
+  width:30px;height:30px;background:var(--off-white);border-radius:7px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.tcard-li svg{width:13px;height:13px;fill:var(--text-muted);}
+.testi-nav{display:flex;justify-content:center;gap:10px;}
+.tnav-btn{
+  width:42px;height:42px;border-radius:50%;
+  border:1.5px solid var(--border);background:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all var(--ease);
+}
+.tnav-btn:hover{border-color:var(--navy);background:var(--navy);}
+.tnav-btn svg{width:15px;height:15px;stroke:var(--text-muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke var(--ease);}
+.tnav-btn:hover svg{stroke:var(--white);}
+
+/* ═══════════════════════════════════════
+   FAQ
+═══════════════════════════════════════ */
+.faq{padding:96px 0;background:var(--navy);position:relative;overflow:hidden;}
+/* animated grid lines */
+.faq-lines{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+}
+.faq-lines::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(209,29,66,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(209,29,66,.04) 1px,transparent 1px);
+  background-size:60px 60px;
+  animation:gridScroll 12s linear infinite;
+}
+.faq-lines::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,var(--navy) 0%,transparent 20%,transparent 80%,var(--navy) 100%);
+}
+@keyframes gridScroll{from{background-position:0 0;}to{background-position:60px 60px;}}
+/* corner accent lines */
+.faq-accent{position:absolute;pointer-events:none;}
+.faq-accent-tl{top:0;left:0;width:180px;height:180px;}
+.faq-accent-br{bottom:0;right:0;width:180px;height:180px;transform:rotate(180deg);}
+.faq-accent line{stroke:rgba(209,29,66,.18);stroke-width:1;}
+
+.faq-hdr{text-align:center;margin-bottom:52px;position:relative;z-index:1;}
+.faq-eyebrow{
+  font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,.3);margin-bottom:14px;
+}
+.faq-hdr h2{
+  font-family:var(--serif);font-size:clamp(32px,4vw,56px);
+  font-weight:600;color:var(--white);margin-bottom:14px;line-height:1.06;
+}
+.faq-hdr p{font-size:14.5px;color:rgba(255,255,255,.35);max-width:480px;margin:0 auto;}
+.faq-list{max-width:740px;margin:0 auto;position:relative;z-index:1;}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.1);}
+.faq-item:first-child{border-top:1px solid rgba(255,255,255,.1);}
+.faq-trigger{
+  width:100%;padding:19px 0;display:flex;align-items:center;gap:16px;
+  cursor:pointer;background:none;border:none;text-align:left;
+}
+.faq-num{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  background:rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:rgba(255,255,255,.4);
+  font-family:var(--sans);transition:all var(--ease);
+}
+.faq-item.open .faq-num{background:var(--gold);color:var(--navy);}
+.faq-q{flex:1;font-family:var(--sans);font-size:15px;font-weight:500;color:rgba(255,255,255,.82);line-height:1.4;}
+.faq-chevron{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  border:1px solid rgba(255,255,255,.14);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform var(--ease),border-color var(--ease);
+}
+.faq-chevron svg{width:13px;height:13px;stroke:rgba(255,255,255,.4);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.faq-item.open .faq-chevron{transform:rotate(180deg);border-color:rgba(209,29,66,.4);}
+.faq-item.open .faq-chevron svg{stroke:var(--gold);}
+.faq-answer{
+  max-height:0;overflow:hidden;
+  transition:max-height .38s cubic-bezier(.4,0,.2,1),padding .28s ease;
+  padding-left:44px;padding-right:16px;
+}
+.faq-item.open .faq-answer{max-height:300px;padding-bottom:18px;}
+.faq-answer p{font-size:13.5px;line-height:1.75;color:rgba(255,255,255,.4);}
+
+/* ═══════════════════════════════════════
+   CONTACT SECTION
+═══════════════════════════════════════ */
+.contact{padding:96px 0;background:var(--white);}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.contact-left{}
+.contact-left .pill-b{margin-bottom:20px;}
+.contact-left h2{
+  font-family:var(--serif);font-size:clamp(30px,3.5vw,44px);
+  font-weight:600;color:var(--text-dark);line-height:1.15;margin-bottom:24px;margin-top:14px;
+}
+.contact-row{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;}
+.contact-row-icon{
+  width:34px;height:34px;border-radius:8px;background:var(--off-white);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.contact-row-icon svg{width:16px;height:16px;fill:var(--navy);}
+.contact-row-text{font-size:14px;color:var(--text-mid);line-height:1.6;}
+.contact-right{
+  background:var(--stone);border-radius:var(--r);
+  padding:36px;border:1px solid var(--border);
+}
+.contact-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.contact-form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.contact-form-group label{font-size:12px;font-weight:600;color:var(--text-mid);letter-spacing:.04em;}
+.contact-form-group input,
+.contact-form-group textarea{
+  font-family:var(--sans);font-size:14px;color:var(--text-dark);
+  background:var(--white);border:1px solid var(--border);border-radius:8px;
+  padding:11px 14px;outline:none;transition:border-color var(--ease);resize:none;
+}
+.contact-form-group input:focus,
+.contact-form-group textarea:focus{border-color:var(--navy);}
+.contact-form-group input::placeholder,
+.contact-form-group textarea::placeholder{color:var(--text-muted);}
+.contact-form-group textarea{height:110px;}
+.btn-send{width:100%;justify-content:center;padding:13px;font-size:15px;}
+
+/* ═══════════════════════════════════════
+   CTA BANNER
+═══════════════════════════════════════ */
+.cta{padding:0 0 80px;background:var(--white);}
+.cta-box{
+  background:var(--navy);border-radius:18px;
+  padding:40px 52px;display:flex;align-items:center;gap:32px;
+  position:relative;overflow:hidden;
+}
+/* animated corner lines on CTA */
+.cta-box::before{
+  content:'';position:absolute;top:-60px;left:-60px;
+  width:200px;height:200px;pointer-events:none;
+  border:1px solid rgba(209,29,66,.12);border-radius:50%;
+  animation:rotateSlow 20s linear infinite;
+}
+.cta-box::after{
+  content:'';position:absolute;bottom:-80px;right:-80px;
+  width:280px;height:280px;pointer-events:none;
+  border:1px solid rgba(209,29,66,.08);border-radius:50%;
+  animation:rotateSlow 28s linear infinite reverse;
+}
+@keyframes rotateSlow{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.cta-icon-wrap{
+  /* big golden document icon, no background box */
+  flex-shrink:0;position:relative;z-index:1;
+}
+.cta-icon-wrap svg{width:72px;height:72px;}
+.cta-text{flex:1;position:relative;z-index:1;}
+.cta-text h3{
+  font-family:var(--serif);font-size:clamp(20px,2.5vw,28px);
+  font-weight:600;color:var(--white);margin-bottom:8px;line-height:1.2;
+}
+.cta-text p{font-size:14px;color:rgba(255,255,255,.42);line-height:1.6;max-width:420px;}
+.cta-action{flex-shrink:0;position:relative;z-index:1;}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer{background:#0A1628;padding-top:60px;}
+/* inner 1: logo + 4 nav columns */
+.footer-top{
+  display:grid;grid-template-columns:220px 1fr 1fr 1fr 1fr;
+  gap:60px;padding-bottom:48px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.footer-logo img{height:38px;width:auto;margin-bottom:0;}
+.footer-logo-desc{display:none;font-size:13px;line-height:1.75;color:rgba(255,255,255,.32);}
+.footer-col-title{
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.45);margin-bottom:18px;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col ul a{font-size:13.5px;color:rgba(255,255,255,.35);transition:color var(--ease);}
+.footer-col ul a:hover{color:rgba(255,255,255,.75);}
+/* inner 2: desc | contact | social */
+.footer-mid{
+  display:grid;grid-template-columns:1.2fr 1.4fr 1fr;
+  gap:40px;padding:40px 0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.footer-desc{font-size:13.5px;line-height:1.8;color:rgba(255,255,255,.3);max-width:280px;}
+.footer-desc-desktop{} /* visible desktop by default */
+.footer-contact-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:13px;}
+.footer-contact-item svg{width:14px;height:14px;fill:var(--gold);margin-top:3px;flex-shrink:0;}
+.footer-contact-item span{font-size:13px;color:rgba(255,255,255,.38);line-height:1.6;}
+.footer-socials{display:flex;gap:8px;flex-wrap:wrap;}
+.fsoc-btn{
+  width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background var(--ease);
+}
+.fsoc-btn:hover{background:var(--gold);}
+.fsoc-btn svg{width:15px;height:15px;fill:rgba(255,255,255,.45);transition:fill var(--ease);}
+.fsoc-btn:hover svg{fill:var(--navy);}
+/* inner 3: copyright | links | back top */
+.footer-bot{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 0;gap:20px;flex-wrap:wrap;
+}
+.footer-bot-copy{font-size:12px;color:rgba(255,255,255,.2);}
+.footer-bot-links{display:flex;gap:22px;}
+.footer-bot-links a{font-size:12px;color:rgba(255,255,255,.2);transition:color var(--ease);}
+.footer-bot-links a:hover{color:rgba(255,255,255,.5);}
+.footer-back-top{
+  font-size:12px;color:rgba(255,255,255,.25);background:none;border:none;
+  font-family:var(--sans);cursor:pointer;display:flex;align-items:center;gap:5px;
+  transition:color var(--ease);
+}
+.footer-back-top:hover{color:var(--gold);}
+
+/* ═══════════════════════════════════════
+   SCROLL ANIMATIONS
+═══════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.hero-eyebrow{animation:fadeUp .6s ease both .1s;}
+.hero h1{animation:fadeUp .7s ease both .25s;}
+.hero-sub{animation:fadeUp .7s ease both .4s;}
+.hero-ctas{animation:fadeUp .7s ease both .52s;}
+.hero-imgs{animation:fadeUp .8s ease both .65s;}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE — TABLET
+═══════════════════════════════════════ */
+@media(max-width:1024px){
+  .container{padding:0 28px;}
+  .nav-inner{padding:0 28px;}
+  .hero{padding:110px 28px 70px;}
+  .tgrid{grid-template-columns:repeat(2,1fr);gap:24px;}
+  .footer-top{grid-template-columns:180px 1fr 1fr;gap:28px;}
+  .footer-mid{grid-template-columns:1fr 1fr;gap:28px;}
+  .pgrid{grid-template-columns:1fr 1fr;}
+  .why-inner{grid-template-columns:1fr;gap:48px;}
+  .features-inner{grid-template-columns:1fr;gap:40px;}
+  .features-left{position:static;}
+  .contact-inner{grid-template-columns:1fr;gap:48px;}
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE — TABLET
+═══════════════════════════════════════ */
+@media(max-width:768px){
+  /* GLOBAL CONTAINER — 15px both sides */
+  .container{padding:0 20px !important;}
+  .nav-inner{padding:0 20px !important;height:58px;}
+
+  /* NAV */
+  .nav-links{display:none;}
+  .nav-signin{display:none;}
+  .nav-actions .btn{display:none !important;}
+  .nav-burger{display:flex;}
+  .nav-actions{gap:0;}
+
+  /* HERO */
+  .hero{padding:90px 15px 50px !important;min-height:auto;}
+  .hero-content{width:100% !important;max-width:100% !important;}
+  .hero h1{font-size:clamp(28px,8vw,42px);}
+  .hero-sub{font-size:14.5px;max-width:100%;}
+  .hero-eyebrow{font-size:10px;}
+  .hero-ctas{flex-direction:column;align-items:stretch;margin-bottom:36px;gap:10px;}
+  .hero-ctas .btn{width:100%;max-width:100%;justify-content:center;text-align:center;}
+  .hero-imgs{width:100% !important;max-width:100% !important;grid-template-columns:1fr 1fr;gap:8px;}
+  .hero-img:first-child,.hero-img:last-child{height:180px;}
+  /* Force images visible on mobile */
+  .hero-img img{opacity:1 !important;transition:none !important;}
+
+  /* ABOUT */
+  .about{padding:56px 0;}
+  .about-inner{width:100% !important;max-width:100% !important;}
+  .about-stats{grid-template-columns:1fr;gap:10px;}
+  .astat{padding:14px 16px;}
+  .astat-value{font-size:30px;}
+
+  /* PRACTICE AREAS */
+  .practice{padding:56px 0;}
+  .practice-hdr{flex-direction:column;align-items:flex-start;gap:12px;}
+  .pgrid{grid-template-columns:1fr;gap:14px;}
+  .pcard-img{height:180px;}
+  /* Force service card images visible */
+  .pcard-img img{opacity:1 !important;}
+
+  /* WHY */
+  .why{padding:56px 0;}
+  .why-inner{grid-template-columns:1fr;gap:36px;}
+  .why-grid{grid-template-columns:1fr 1fr;gap:12px;}
+  .wcard{padding:20px 16px;}
+
+  /* FEATURES */
+  .features{padding:56px 0;}
+  .features-inner{grid-template-columns:1fr;gap:32px;}
+  .features-left{position:static !important;top:auto !important;}
+  .fitem{padding:14px 16px;}
+
+  /* TEAM */
+  .team{padding:56px 0;}
+  .tgrid{grid-template-columns:1fr 1fr;gap:14px;}
+  .tmem-photo{aspect-ratio:3/4;height:auto;}
+  /* Force team images visible */
+  .tmem-photo img{opacity:1 !important;transition:none !important;}
+  .tmem-name{font-size:14px;}
+  .tmem-role{font-size:11px;}
+  .tmem-specs{font-size:11px;}
+  .tmem-body{padding:12px 10px;}
+
+  /* TESTIMONIALS */
+  .testi{padding:56px 0;}
+  .tcard{flex:0 0 calc(90% - 8px);min-width:calc(90% - 8px);padding:24px 18px;}
+  .testi-slider-wrap{cursor:grab;}
+
+  /* FAQ */
+  .faq{padding:56px 0;}
+  .faq-item{padding:16px 0;}
+  .faq-q{font-size:14.5px;}
+  .faq-answer{padding-left:38px;}
+  .faq-answer p{font-size:14px;}
+
+  /* CONTACT */
+  .contact{padding:56px 0;}
+  .contact-inner{grid-template-columns:1fr;gap:36px;}
+  .contact-form-row{grid-template-columns:1fr;}
+  .contact-form input,.contact-form textarea,.contact-form select{font-size:15px;}
+
+  /* CTA */
+  .cta{padding:0 0 50px;}
+  .cta-box{flex-direction:column;align-items:stretch;padding:24px 15px;border-radius:14px;gap:18px;}
+  .cta-action{width:100%;}
+  .cta-action .btn{width:100%;justify-content:center;text-align:center;}
+
+  /* FEES SECTION */
+  #fees > .container > div:nth-child(2){grid-template-columns:1fr !important;}
+
+  /* FOOTER */
+  footer{padding-top:44px;}
+  .footer-inner{padding:0 15px !important;}
+  .footer-top{grid-template-columns:1fr !important;gap:28px;}
+  .footer-logo{grid-column:auto !important;display:flex;flex-direction:column;gap:10px;}
+  .footer-logo-desc{font-size:13px;line-height:1.7;color:rgba(255,255,255,.32);display:block !important;}
+  .footer-col{margin-bottom:4px;}
+  .footer-mid{grid-template-columns:1fr !important;gap:20px;}
+  .footer-desc-desktop{display:none;}
+  .footer-bot{flex-direction:column;align-items:flex-start;gap:10px;padding:0 15px;}
+  .footer-bot-links{flex-wrap:wrap;gap:10px;}
+  .footer-bot-copy{font-size:11.5px;line-height:1.6;}
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE — SMALL MOBILE (≤480px)
+═══════════════════════════════════════ */
+@media(max-width:480px){
+  .container{padding:0 20px !important;}
+  .hero{padding:84px 20px 44px !important;}
+  .hero h1{font-size:clamp(26px,7.5vw,36px);}
+  .hero-imgs{grid-template-columns:1fr !important;}
+  .hero-img:first-child{height:200px;}
+  .hero-img:last-child{display:none;}
+  .hero-img img{opacity:1 !important;}
+
+  .why-grid{grid-template-columns:1fr;}
+  .tgrid{grid-template-columns:1fr 1fr;}
+  .tmem-photo img{opacity:1 !important;}
+  .footer-top{grid-template-columns:1fr !important;}
+  .pgrid{grid-template-columns:1fr;}
+  .pcard-img img{opacity:1 !important;}
+
+  /* Stats: 1 column on very small */
+  .about-stats{grid-template-columns:1fr;}
+
+  /* Fees grid */
+  #fees > .container > div:nth-child(2){grid-template-columns:1fr !important;}
+
+  /* Buttons full width */
+  .btn{min-width:0;width:100%;justify-content:center;text-align:center;}
+  .hero-ctas .btn, .cta-action .btn{width:100%;}
+  .pcard-actions{flex-direction:column;gap:8px;}
+  .pcard-actions .btn{width:100%;justify-content:center;}
+
+  /* Team photo bigger on small screen */
+  .tmem-photo{aspect-ratio:1/1;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════ PRELOADER ════ -->
+<div id="preloader">
+  <div class="pre-logo">
+    <span class="pre-name">@Cornwall Law LLP</span>
+    <span class="pre-sub">Family Lawyers · Truro, Cornwall</span>
+  </div>
+  <div class="pre-bar-wrap"><div class="pre-bar-fill" id="preBar"></div></div>
+</div>
+
+<!-- ════ SCROLL PROGRESS ════ -->
+<div id="sprogress"><div id="sprogress-fill"></div></div>
+
+<!-- ════ CURSOR GLOW ════ -->
+<div id="cglow"></div>
+
+<!-- ════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" style="font-family:var(--serif);font-size:20px;font-weight:600;color:var(--white);letter-spacing:.02em;">
+      @Cornwall Law LLP
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#practice">Services</a></li>
+      <li><a href="#fees">Costs</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#contact" class="btn btn-gold">Get Legal Help</a>
+      <button class="nav-burger" id="burger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="nav-drawer" id="drawer">
+  <a href="#about">About</a>
+  <a href="#practice">Services</a>
+  <a href="#fees">Costs</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact">Contact</a>
+  <div class="drawer-cta">
+    <a href="#contact" class="btn btn-gold">Get Legal Help</a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     HERO
+════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-content reveal">
+    <p class="hero-eyebrow">Lexcel Accredited Family Lawyers — Truro, Cornwall</p>
+    <h1>Expert Family Law<br>You Can Depend &amp; Trust</h1>
+    <p class="hero-sub">Providing practical, friendly, face to face advice and quality representation at Court. Recognised by the Law Society with the Lexcel quality mark.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-gold">Get Legal Help Today</a>
+      <a href="#practice" class="btn btn-outline-w">View Our Services</a>
+    </div>
+  </div>
+  <div class="hero-imgs" style="width:80%;max-width:944px;">
+    <div class="hero-img">
+      <img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777832608742_83hyk60.webp" alt="Scales of justice" loading="eager">
+    </div>
+    <div class="hero-img">
+      <img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777832607556_ldlyq90.webp" alt="Legal team" loading="eager">
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     ABOUT
+════════════════════════════════════ -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-inner">
+      <span class="pill-b pill-gold reveal">About Us</span>
+      <h2 class="reveal rd1">Who We Are</h2>
+      <p class="about-text reveal rd2">
+        @Cornwall Law LLP is a specialist family law firm based in Truro, Cornwall. We offer an extremely <strong>high standard of knowledge and support</strong> for our clients, providing practical, friendly, face to face advice and quality representation at Court. Recognised by the Law Society with the prestigious <strong>Lexcel quality mark</strong> — an international standard ensuring excellence in client care and case management.
+      </p>
+      <div class="about-stats">
+        <div class="astat astat-gold reveal rd3">
+          <div class="astat-icon">
+            <svg viewBox="0 0 24 24" fill="rgba(11,13,99,.6)"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </div>
+          <div>
+            <div class="astat-label">Happy Clients</div>
+            <div class="astat-value">500+</div>
+          </div>
+        </div>
+        <div class="astat astat-dark1 reveal rd4">
+          <div class="astat-icon">
+            <svg viewBox="0 0 24 24" fill="rgba(209,29,66,.9)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.5 15H11v-6l-2 .01V9.5l3.5-.01V17zm0-9.5c-.83 0-1.5-.67-1.5-1.5S11.67 4.5 12.5 4.5 14 5.17 14 6s-.67 1.5-1.5 1.5z"/></svg>
+          </div>
+          <div>
+            <div class="astat-label">Years of Experience</div>
+            <div class="astat-value">15+</div>
+          </div>
+        </div>
+        <div class="astat astat-dark2 reveal rd5">
+          <div class="astat-icon">
+            <svg viewBox="0 0 24 24" fill="rgba(255,255,255,.45)"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg>
+          </div>
+          <div>
+            <div class="astat-label">Lexcel Accredited</div>
+            <div class="astat-value">SRA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     PRACTICE AREAS
+════════════════════════════════════ -->
+<section class="practice" id="practice">
+  <div class="container">
+    <div class="practice-hdr reveal">
+      <div>
+        <span class="pill-b pill-navy">What We Do</span>
+        <h2>Our Services</h2>
+      </div>
+      <a href="#" class="btn btn-gold" style="flex-shrink:0">View All Areas →</a>
+    </div>
+    <div class="pgrid">
+
+      <div class="pcard">
+        <div class="pcard-img"><img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777832606472_nhc37bp.webp" alt="Divorce &amp; Separation" loading="lazy"></div>
+        <div class="pcard-body">
+          <h3>Divorce &amp; Separation</h3>
+          <p>Sensitive and professional advice on divorce and civil partnership dissolution, ensuring the best outcome for you.</p>
+          <ul class="pcard-kp">
+            <li>Divorce &amp; civil partnership dissolution</li>
+            <li>Matrimonial financial claims</li>
+          </ul>
+          <div class="pcard-actions"><a href="#contact" class="btn btn-card">Get Help</a><a href="#practice" class="btn btn-ghost">Learn More →</a></div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-img"><img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777832604627_c21comc.webp" alt="Children &amp; Family" loading="lazy"></div>
+        <div class="pcard-body">
+          <h3>Children &amp; Family Matters</h3>
+          <p>Expert representation in all Children Act applications, protecting the best interests of your family.</p>
+          <ul class="pcard-kp">
+            <li>Residence &amp; contact orders</li>
+            <li>Specific issue &amp; prohibited steps</li>
+          </ul>
+          <div class="pcard-actions"><a href="#contact" class="btn btn-card">Get Help</a><a href="#practice" class="btn btn-ghost">Learn More →</a></div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-img"><img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777832603674_ip086yz.webp" alt="Care Proceedings" loading="lazy"></div>
+        <div class="pcard-body">
+          <h3>Care &amp; Supervision Orders</h3>
+          <p>Representing children and parents in Local Authority proceedings, including Public Law Outline meetings.</p>
+          <ul class="pcard-kp">
+            <li>Local Authority care proceedings</li>
+            <li>Public Law Outline representation</li>
+          </ul>
+          <div class="pcard-actions"><a href="#contact" class="btn btn-card">Get Help</a><a href="#practice" class="btn btn-ghost">Learn More →</a></div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-img"><img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777832602012_1ve2vbj.webp" alt="Cohabitation Disputes" loading="lazy"></div>
+        <div class="pcard-body">
+          <h3>Cohabitation Disputes</h3>
+          <p>Legal support for disputes between cohabitees (non-married partners) regarding property and finances.</p>
+          <ul class="pcard-kp">
+            <li>Property disputes between partners</li>
+            <li>Financial settlement agreements</li>
+          </ul>
+          <div class="pcard-actions"><a href="#contact" class="btn btn-card">Get Help</a><a href="#practice" class="btn btn-ghost">Learn More →</a></div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-img"><img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777832600772_2au368y.webp" alt="Injunctions" loading="lazy"></div>
+        <div class="pcard-body">
+          <h3>Injunctions &amp; Protection</h3>
+          <p>Urgent injunctive relief to protect you and your family from harm, handled swiftly and professionally.</p>
+          <ul class="pcard-kp">
+            <li>Non-molestation orders</li>
+            <li>Occupation orders</li>
+          </ul>
+          <div class="pcard-actions"><a href="#contact" class="btn btn-card">Get Help</a><a href="#practice" class="btn btn-ghost">Learn More →</a></div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-img"><img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777832597674_prne37d.webp" alt="Legal Aid" loading="lazy"></div>
+        <div class="pcard-body">
+          <h3>Legal Aid &amp; Costs</h3>
+          <p>We assess clients for legal aid eligibility and offer transparent, fixed-fee pricing with no hidden surprises.</p>
+          <ul class="pcard-kp">
+            <li>Legal Aid Scheme representation</li>
+            <li>Fixed-fee &amp; transparent pricing</li>
+          </ul>
+          <div class="pcard-actions"><a href="#contact" class="btn btn-card">Get Help</a><a href="#fees" class="btn btn-ghost">Our Fees →</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     WHY CHOOSE US
+════════════════════════════════════ -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="why-inner">
+      <div class="why-left">
+        <span class="pill-b pill-navy">Why Choose Us</span>
+        <h2>Delivering practical solutions through trusted family law support</h2>
+        <p>We specialise in all aspects of family law, from divorce and financial settlements to children matters and injunctions. Our Lexcel-accredited case management system ensures every case is handled with care and precision.</p>
+      </div>
+      <div class="why-grid">
+        <div class="wcard">
+          <div class="wcard-icon">
+            <svg viewBox="0 0 30 30" fill="none"><path d="M15 3L4 9v5c0 6.9 4.8 13.3 11 14.9 6.2-1.6 11-8 11-14.9V9L15 3z" stroke="#D11D42" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Deep Experience</h3>
+          <p>Years of combined experience in family law across Cornwall and England, representing clients at all levels of Court.</p>
+        </div>
+        <div class="wcard">
+          <div class="wcard-icon">
+            <svg viewBox="0 0 30 30" fill="none"><circle cx="15" cy="10" r="5" stroke="#D11D42" stroke-width="1.6"/><path d="M5 26c0-5.52 4.48-10 10-10s10 4.48 10 10" stroke="#D11D42" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Skilled Family Solicitors</h3>
+          <p>Our experienced family law team assess each case individually and deliver practical, results-driven solutions tailored to your needs.</p>
+        </div>
+        <div class="wcard">
+          <div class="wcard-icon">
+            <svg viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="11" stroke="#D11D42" stroke-width="1.6"/><path d="M10 15l3.5 3.5 6.5-7" stroke="#D11D42" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Lexcel Accredited</h3>
+          <p>Our Lexcel quality mark from the Law Society guarantees independently assessed standards of excellence in client care and case management.</p>
+        </div>
+        <div class="wcard">
+          <div class="wcard-icon">
+            <svg viewBox="0 0 30 30" fill="none"><rect x="5" y="11" width="20" height="14" rx="3" stroke="#D11D42" stroke-width="1.6"/><path d="M10 11V9a5 5 0 0110 0v2" stroke="#D11D42" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Transparent Fees</h3>
+          <p>Fixed-fee options and clear cost breakdowns — no nasty surprises during what may be a difficult time for you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     FEATURES
+════════════════════════════════════ -->
+<section class="features" id="services">
+  <div class="container">
+    <div class="features-inner">
+      <div class="features-left">
+        <span class="pill-b pill-lite">Features</span>
+        <h2>Everything you need for <em>expert</em> family law support</h2>
+        <p>From separation and divorce to children matters and injunctions, our Lexcel-accredited team is equipped to handle all aspects of family law with care and precision.</p>
+      </div>
+      <div class="flist">
+        <div class="fitem">
+          <div class="fitem-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 12h10M7 8h7M7 16h5"/></svg></div>
+          <div class="fitem-text"><h4>Divorce &amp; Civil Partnership Dissolution</h4><p>Professional and sensitive guidance through divorce and civil partnership dissolution proceedings.</p></div>
+        </div>
+        <div class="fitem">
+          <div class="fitem-icon"><svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.52 3.83 10.71 9 12 5.17-1.29 9-6.48 9-12V7L12 2z"/></svg></div>
+          <div class="fitem-text"><h4>Matrimonial Financial Claims</h4><p>Financial settlements and property claims handled fairly to protect your interests after relationship breakdown.</p></div>
+        </div>
+        <div class="fitem">
+          <div class="fitem-icon"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12"/><rect x="9" y="13" width="6" height="8"/></svg></div>
+          <div class="fitem-text"><h4>Children Act Applications</h4><p>Residence, contact, specific issue and prohibited steps orders — putting children's welfare at the centre.</p></div>
+        </div>
+        <div class="fitem">
+          <div class="fitem-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="3"/><path d="M8 7V5a4 4 0 018 0v2"/></svg></div>
+          <div class="fitem-text"><h4>Local Authority Care Proceedings</h4><p>Representing children and parents in cases where the Local Authority seek Care or Supervision Orders.</p></div>
+        </div>
+        <div class="fitem">
+          <div class="fitem-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 3"/></svg></div>
+          <div class="fitem-text"><h4>Injunctions &amp; Protection Orders</h4><p>Swift injunctive relief to protect you and your family — non-molestation and occupation orders.</p></div>
+        </div>
+        <div class="fitem">
+          <div class="fitem-icon"><svg viewBox="0 0 24 24"><path d="M12 2l-9 5v7c0 5.25 3.83 10.15 9 11.35C17.17 24.15 21 19.25 21 14V7L12 2z"/></svg></div>
+          <div class="fitem-text"><h4>Legal Aid &amp; Fixed-Fee Services</h4><p>We assess Legal Aid eligibility and offer fixed-fee structures so you know the cost from the outset.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     TEAM
+════════════════════════════════════ -->
+<section class="team" id="team">
+  <div class="container">
+    <div class="team-hdr reveal">
+      <span class="pill-b pill-gold">Team</span>
+      <h2>Our Family Law Team</h2>
+      <p>Our team of experienced family law solicitors brings years of dedicated expertise, providing compassionate and professional guidance through every stage of your case.</p>
+    </div>
+    <div class="tgrid">
+
+      <div class="tmem">
+        <div class="tmem-photo">
+          <img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777929811576_72cdpzr.jpeg" alt="Senior Family Solicitor" onerror="this.parentElement.style.background='#0B0D63'">
+        </div>
+        <div class="tmem-role">Partner &amp; Solicitor</div>
+        <div class="tmem-row">
+          <div class="tmem-name">Senior Family Solicitor</div>
+          <div class="tmem-links">
+            <div class="tmem-link"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+            <div class="tmem-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+          </div>
+        </div>
+        <div class="tmem-specs">Divorce · Financial Settlements · Children Act Proceedings</div>
+      </div>
+
+      <div class="tmem">
+        <div class="tmem-photo">
+          <img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777929809091_a97g5vk.jpeg" alt="Family Law Associate" onerror="this.parentElement.style.background='#0B0D63'">
+        </div>
+        <div class="tmem-role">Associate Solicitor</div>
+        <div class="tmem-row">
+          <div class="tmem-name">Family Law Associate</div>
+          <div class="tmem-links">
+            <div class="tmem-link"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+            <div class="tmem-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+          </div>
+        </div>
+        <div class="tmem-specs">Care Proceedings · Injunctions · Child Arrangements</div>
+      </div>
+
+      <div class="tmem">
+        <div class="tmem-photo">
+          <img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777929806779_8056arp.jpeg" alt="Litigation Solicitor" onerror="this.parentElement.style.background='#0B0D63'">
+        </div>
+        <div class="tmem-role">Senior Solicitor</div>
+        <div class="tmem-row">
+          <div class="tmem-name">Litigation Solicitor</div>
+          <div class="tmem-links">
+            <div class="tmem-link"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+            <div class="tmem-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+          </div>
+        </div>
+        <div class="tmem-specs">Cohabitation Disputes · Financial Orders · Court Advocacy</div>
+      </div>
+
+      <div class="tmem">
+        <div class="tmem-photo">
+          <img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777929800202_1e3k0r2.jpeg" alt="Legal Aid Solicitor" onerror="this.parentElement.style.background='#0B0D63'">
+        </div>
+        <div class="tmem-role">Consultant Solicitor</div>
+        <div class="tmem-row">
+          <div class="tmem-name">Legal Aid Solicitor</div>
+          <div class="tmem-links">
+            <div class="tmem-link"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+            <div class="tmem-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+          </div>
+        </div>
+        <div class="tmem-specs">Legal Aid · Mediation · Civil Partnership Dissolution</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════ -->
+<section class="testi" id="testimonials">
+  <div class="container">
+    <div class="testi-hdr reveal">
+      <span class="pill-b pill-navy">Testimonials</span>
+      <h2>Trusted by families across Cornwall</h2>
+      <p>See what our clients have to say about their experience with @Cornwall Law LLP.</p>
+    </div>
+    <div class="testi-slider-wrap">
+      <div class="testi-slider" id="slider">
+
+        <div class="tcard">
+          <p class="tcard-quote">"@Cornwall Law handled my divorce with complete professionalism and sensitivity. They kept me informed at every stage and achieved an outcome far better than I had hoped for. I cannot recommend them highly enough."</p>
+          <div class="tcard-author">
+            <div class="tcard-info"><div class="tcard-name">Sarah M.</div><div class="tcard-title">Divorce Client, Truro</div></div>
+            <div class="tcard-li"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          </div>
+        </div>
+
+        <div class="tcard">
+          <p class="tcard-quote">"We used Medlock for our commercial property acquisition in Manchester and the experience was exceptional. Their knowledge of UK commercial law is outstanding and the fees were very competitive. Highly recommended for any business matters."</p>
+          <div class="tcard-author">
+            <div class="tcard-info"><div class="tcard-name">James Thornton</div><div class="tcard-title">Business Owner, Sheffield</div></div>
+            <div class="tcard-li"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          </div>
+        </div>
+
+        <div class="tcard">
+          <p class="tcard-quote">"The team at @Cornwall Law guided us through a very difficult children arrangement case with great sensitivity and skill. They were always available to answer questions and truly put the welfare of our children first."</p>
+          <div class="tcard-author">
+            <div class="tcard-info"><div class="tcard-name">James T.</div><div class="tcard-title">Children Act Client, Cornwall</div></div>
+            <div class="tcard-li"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          </div>
+        </div>
+
+        <div class="tcard">
+          <p class="tcard-quote">"Exceptional service from start to finish. @Cornwall Law helped us through a complex financial settlement after a difficult separation and made what could have been a devastating process completely manageable. Professional, prompt and knowledgeable."</p>
+          <div class="tcard-author">
+            <div class="tcard-info"><div class="tcard-name">Rebecca &amp; Tom H.</div><div class="tcard-title">Financial Settlement Clients, Truro</div></div>
+            <div class="tcard-li"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          </div>
+        </div>
+
+        <div class="tcard">
+          <p class="tcard-quote">"Having @Cornwall Law on my side during care proceedings made all the difference. Their solicitors were determined, thorough, and fought tirelessly for my family. The Lexcel accreditation really shows — outstanding quality of service."</p>
+          <div class="tcard-author">
+            <div class="tcard-info"><div class="tcard-name">David K.</div><div class="tcard-title">Care Proceedings Client, Cornwall</div></div>
+            <div class="tcard-li"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          </div>
+        </div>
+
+        <div class="tcard">
+          <p class="tcard-quote">"I needed urgent injunction advice during an extremely stressful time. @Cornwall Law responded quickly and guided me through the process with great care and professionalism. I felt supported every step of the way."</p>
+          <div class="tcard-author">
+            <div class="tcard-info"><div class="tcard-name">Emma L.</div><div class="tcard-title">Injunction Client, Cornwall</div></div>
+            <div class="tcard-li"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="testi-nav">
+      <button class="tnav-btn" id="tPrev"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button>
+      <button class="tnav-btn" id="tNext"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     FAQ
+════════════════════════════════════ -->
+<section class="faq" id="faq">
+  <!-- animated corner accents -->
+  <div class="faq-lines"></div>
+  <svg class="faq-accent faq-accent-tl" viewBox="0 0 180 180" fill="none">
+    <line x1="0" y1="40" x2="140" y2="40" class="faq-anim-line"/>
+    <line x1="40" y1="0" x2="40" y2="140" class="faq-anim-line"/>
+    <line x1="0" y1="80" x2="100" y2="80" class="faq-anim-line" style="opacity:.5"/>
+    <line x1="80" y1="0" x2="80" y2="100" class="faq-anim-line" style="opacity:.5"/>
+  </svg>
+  <svg class="faq-accent faq-accent-br" viewBox="0 0 180 180" fill="none">
+    <line x1="0" y1="40" x2="140" y2="40" class="faq-anim-line"/>
+    <line x1="40" y1="0" x2="40" y2="140" class="faq-anim-line"/>
+    <line x1="0" y1="80" x2="100" y2="80" class="faq-anim-line" style="opacity:.5"/>
+    <line x1="80" y1="0" x2="80" y2="100" class="faq-anim-line" style="opacity:.5"/>
+  </svg>
+
+  <div class="container">
+    <div class="faq-hdr reveal">
+      <p class="faq-eyebrow">Answers For Your Questions</p>
+      <h2>Frequently Asked Questions</h2>
+      <p>Answers to the most common questions we receive from clients about our services and process.</p>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item open">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          <span class="faq-num">1</span>
+          <span class="faq-q">How do I get in touch with @Cornwall Law LLP?</span>
+          <span class="faq-chevron"><svg viewBox="0 0 14 14"><path d="M2 4l5 5 5-5"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>You can contact us by calling 01872 222688 during office hours (Monday–Friday, 9AM–5PM), or use the contact form on our website. In an emergency, please phone rather than using the online form. We aim to respond to all enquiries by the end of the next working day.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          <span class="faq-num">2</span>
+          <span class="faq-q">Where is @Cornwall Law LLP located?</span>
+          <span class="faq-chevron"><svg viewBox="0 0 14 14"><path d="M2 4l5 5 5-5"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>Our office is located at 11 Edward Street, Truro, Cornwall, TR1 3AR. We serve clients across Cornwall and can provide representation at Court wherever required throughout England and Wales.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          <span class="faq-num">3</span>
+          <span class="faq-q">What are your fees for family law matters?</span>
+          <span class="faq-chevron"><svg viewBox="0 0 14 14"><path d="M2 4l5 5 5-5"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>Our private client rate is £250.00 per hour plus VAT. We also offer fixed-fee options for many family law matters and will always provide a detailed cost breakdown upfront — no nasty surprises. We also assess clients for Legal Aid eligibility where applicable.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          <span class="faq-num">4</span>
+          <span class="faq-q">Do you offer Legal Aid for family law matters?</span>
+          <span class="faq-chevron"><svg viewBox="0 0 14 14"><path d="M2 4l5 5 5-5"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>Yes. We assess all clients for Legal Aid eligibility and are pleased to represent clients under the Legal Aid Scheme where they qualify. All Legal Aid work is charged at fixed rates set by the government — please contact us and we can advise whether you may be eligible.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     FEES
+════════════════════════════════════ -->
+<section id="fees" style="padding:96px 0;background:var(--off-white);">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:52px;" class="reveal">
+      <span class="pill-b pill-navy">Transparency</span>
+      <h2 style="font-family:var(--serif);font-size:clamp(30px,3.5vw,46px);font-weight:600;color:var(--text-dark);line-height:1.1;margin-top:14px;margin-bottom:16px;">Our Fees</h2>
+      <p style="font-size:14.5px;color:var(--text-muted);max-width:560px;margin:0 auto;line-height:1.75;">We believe in complete transparency on costs. No nasty surprises — just clear, honest pricing from the outset.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:960px;margin:0 auto;">
+      <div class="wcard reveal" style="background:var(--white);">
+        <div class="wcard-icon"><svg viewBox="0 0 30 30" fill="none"><path d="M8 6h14v20H8z" stroke="#D11D42" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 11h8M11 15h6M11 19h4" stroke="#D11D42" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3>Private Client Rate</h3>
+        <p><strong style="color:var(--text-dark);font-size:22px;">£250/hr</strong> + VAT for family law matters. Letters written £25 + VAT each; letters received £12.50 + VAT each.</p>
+      </div>
+      <div class="wcard reveal" style="background:var(--white);">
+        <div class="wcard-icon"><svg viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="11" stroke="#D11D42" stroke-width="1.6"/><path d="M10 15l3.5 3.5 6.5-7" stroke="#D11D42" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Legal Aid Available</h3>
+        <p>We assess all clients for Legal Aid eligibility. Where eligible, all Legal Aid work is charged at fixed government rates. Contact us for details.</p>
+      </div>
+      <div class="wcard reveal" style="background:var(--white);">
+        <div class="wcard-icon"><svg viewBox="0 0 30 30" fill="none"><rect x="5" y="11" width="20" height="14" rx="3" stroke="#D11D42" stroke-width="1.6"/><path d="M10 11V9a5 5 0 0110 0v2" stroke="#D11D42" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3>Disbursements</h3>
+        <p>Court fees, travelling (45p/mile + VAT) and Counsel's fees (est. £1,000–£1,500 + VAT per day) are handled on your behalf for a smoother process.</p>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:13px;color:var(--text-muted);margin-top:28px;">VAT is charged at the current national rate of 20% on all fees. A detailed cost estimate will be provided at the start of your matter.</p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     CONTACT
+════════════════════════════════════ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <span class="pill-b pill-navy">Don't Be Shy</span>
+        <h2>Reach Out</h2>
+        <p style="font-size:14.5px;line-height:1.8;color:var(--text-muted);margin-bottom:32px;">Whether you have a family law question or need immediate assistance, our expert solicitors are ready to help. Please do not use the form if you have an emergency — phone us directly. We aim to respond by the end of the next working day.</p>
+        <div class="contact-row">
+          <div class="contact-row-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+          <span class="contact-row-text">01872 222688</span>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon"><svg viewBox="0 0 24 24"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg></div>
+          <span class="contact-row-text">Monday – Friday: 9AM – 5PM</span>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+          <span class="contact-row-text">11 Edward Street, Truro, Cornwall TR1 3AR</span>
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="contact-form-row">
+          <div class="contact-form-group" style="margin-bottom:0"><label>Name</label><input type="text" placeholder="Enter Name"></div>
+          <div class="contact-form-group" style="margin-bottom:0"><label>Email</label><input type="email" placeholder="Enter Email"></div>
+        </div>
+        <div class="contact-form-group" style="margin-top:14px"><label>Nature of Enquiry</label><input type="text" placeholder="e.g. Divorce, Children Matter, Injunction"></div>
+        <div class="contact-form-group"><label>Message</label><textarea placeholder="Enter Message..."></textarea></div>
+        <button class="btn btn-gold btn-send">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     CTA BANNER
+════════════════════════════════════ -->
+<section class="cta">
+  <div class="container">
+    <div class="cta-box">
+      <!-- Big golden document icon, no wrapper bg -->
+      <div class="cta-icon-wrap">
+        <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="6" width="44" height="56" rx="6" fill="var(--gold)" opacity=".95"/>
+          <rect x="20" y="20" width="24" height="4" rx="2" fill="var(--navy)" opacity=".7"/>
+          <rect x="20" y="29" width="18" height="3" rx="1.5" fill="var(--navy)" opacity=".5"/>
+          <rect x="20" y="37" width="14" height="3" rx="1.5" fill="var(--navy)" opacity=".5"/>
+          <circle cx="48" cy="52" r="12" fill="var(--navy-light)" stroke="var(--gold)" stroke-width="2"/>
+          <path d="M44 52l2.5 2.5 5-5" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="cta-text">
+        <h3>Get expert family law advice today</h3>
+        <p>Speak directly with one of our qualified family solicitors. Transparent fees, no hidden costs — just compassionate and expert legal guidance tailored to your situation.</p>
+      </div>
+      <div class="cta-action">
+        <a href="tel:01872222688" class="btn btn-gold">Call Us Now →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer id="footer">
+  <div class="container">
+
+    <!-- Inner 1: Logo + 4 nav columns -->
+    <div class="footer-top">
+      <div class="footer-logo">
+        <span style="font-family:var(--serif);font-size:22px;font-weight:600;color:var(--white);letter-spacing:.02em;display:block;margin-bottom:12px;">@Cornwall Law LLP</span>
+        <span class="footer-logo-desc">A specialist family law firm providing expert legal services to individuals and families across Cornwall and England. Lexcel Accredited by the Law Society.</span>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Company</p>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#team">Meet the Team</a></li>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Practice Areas</p>
+        <ul>
+          <li><a href="#practice">Divorce &amp; Separation</a></li>
+          <li><a href="#practice">Children Matters</a></li>
+          <li><a href="#practice">Care Proceedings</a></li>
+          <li><a href="#practice">Injunctions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Our Services</p>
+        <ul>
+          <li><a href="#practice">Cohabitation Disputes</a></li>
+          <li><a href="#practice">Financial Settlements</a></li>
+          <li><a href="#fees">Our Fees</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Legal</p>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Complaints Procedure</a></li>
+          <li><a href="#">Diversity Information</a></li>
+          <li><a href="#">SRA Information</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Inner 2: Description | Contact | Social -->
+    <div class="footer-mid">
+      <p class="footer-desc footer-desc-desktop">@Cornwall Law LLP is a specialist family law firm based in Truro, Cornwall. Authorised and regulated by the Solicitors Regulation Authority (SRA number 564881). Lexcel Accredited.</p>
+      <div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          <span>01872 222688</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <span>Monday – Friday: 9AM – 5PM</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span>11 Edward Street, Truro, Cornwall TR1 3AR</span>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title" style="margin-bottom:16px;">Follow Us</p>
+        <div class="footer-socials">
+          <a class="fsoc-btn" href="#" aria-label="Twitter/X">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.259 5.631 5.905-5.631zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a class="fsoc-btn" href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-linecap="round" stroke-width="2"/></svg>
+          </a>
+          <a class="fsoc-btn" href="#" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a class="fsoc-btn" href="#" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inner 3: Copyright | Links | Back to top -->
+    <div class="footer-bot">
+      <p class="footer-bot-copy">Copyright © 2026 @Cornwall Law LLP. All Rights Reserved. SRA No. 564881 | Reg. No. OC368361 | VAT No. GB526 7853 16</p>
+      <div class="footer-bot-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Complaints</a>
+        <a href="#">Diversity</a>
+      </div>
+      <button class="footer-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        Back to Top
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 11V3M3 7l4-4 4 4"/></svg>
+      </button>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════ -->
+<script>
+/* ══════════════════════════════════════════════════════════════
+   1. PRELOADER
+   Waits for logo to load → starts bar → dismisses
+   → then reveals hero images and content
+══════════════════════════════════════════════════════════════ */
+(function(){
+  const pre     = document.getElementById('preloader');
+  const fill    = document.getElementById('preBar');
+  const logoImg = pre ? pre.querySelector('img') : null;
+  let prog = 0, barRunning = false;
+
+  document.body.style.overflow = 'hidden';
+
+  function runBar(){
+    if(barRunning) return;
+    barRunning = true;
+    const iv = setInterval(()=>{
+      prog += Math.random() * 13 + 5;
+      if(prog >= 100) prog = 100;
+      fill.style.width = prog + '%';
+      if(prog >= 100){
+        clearInterval(iv);
+        setTimeout(dismiss, 550); // pause at 100% so user sees it
+      }
+    }, 75);
+  }
+
+  function dismiss(){
+    pre.classList.add('hidden');
+    document.body.style.overflow = '';
+
+    // Show hero images — both get hi-visible immediately
+    document.querySelectorAll('.hero-img img').forEach((img, i) => {
+      // Slight stagger between the two images
+      setTimeout(() => img.classList.add('hi-visible'), i * 180);
+    });
+
+    // Hero content fades in
+    setTimeout(() => {
+      document.querySelectorAll('.hero .reveal').forEach(el => {
+        el.classList.add('visible');
+      });
+    }, 120);
+  }
+
+  // Start bar after short delay (no logo image)
+  setTimeout(runBar, 300);
+
+  // MOBILE FIX: force all images visible immediately on small screens
+  if(window.innerWidth <= 768){
+    document.querySelectorAll('img').forEach(img => {
+      img.style.opacity = '1';
+      img.style.transition = 'none';
+      img.classList.add('hi-visible');
+    });
+  }
+
+  // Also handle orientation changes
+  window.addEventListener('resize', () => {
+    if(window.innerWidth <= 768){
+      document.querySelectorAll('img').forEach(img => {
+        img.style.opacity = '1';
+        img.classList.add('hi-visible');
+      });
+    }
+  });
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   2. SMOOTH SCROLL — native CSS scroll-behavior:smooth handles this
+   JS smoothScroll removed — it was the friction source.
+   Nav offset handled by CSS scroll-margin-top on sections.
+══════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════
+   3. SCROLL PROGRESS BAR — throttled with RAF
+══════════════════════════════════════════════════════════════ */
+const pFill = document.getElementById('sprogress-fill');
+let progTicking = false;
+window.addEventListener('scroll', () => {
+  if(progTicking) return;
+  progTicking = true;
+  requestAnimationFrame(() => {
+    if(pFill){
+      const max = document.body.scrollHeight - window.innerHeight;
+      pFill.style.width = Math.min(window.scrollY / max * 100, 100) + '%';
+    }
+    progTicking = false;
+  });
+}, {passive: true});
+
+/* ══════════════════════════════════════════════════════════════
+   4. NAV SCROLL STATE — throttled
+══════════════════════════════════════════════════════════════ */
+const navEl = document.querySelector('.nav');
+let navTicking = false;
+window.addEventListener('scroll', () => {
+  if(navTicking) return;
+  navTicking = true;
+  requestAnimationFrame(() => {
+    if(navEl) navEl.classList.toggle('scrolled', window.scrollY > 60);
+    navTicking = false;
+  });
+}, {passive: true});
+
+/* ══════════════════════════════════════════════════════════════
+   5. HERO PARALLAX — removed, was causing scroll jank/friction
+══════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════
+   6. SCROLL REVEAL
+   Each element in a grid gets its own delay = index × step
+   Creates a smooth wave: element 1 → 2 → 3 → 4 etc.
+   Slow 1.1s cubic transition — very smooth fade+rise
+══════════════════════════════════════════════════════════════ */
+
+// Apply reveal with per-element stagger to grouped items
+function staggerReveal(selector, stepMs){
+  document.querySelectorAll(selector).forEach((el, i) => {
+    el.classList.add('reveal');
+    // Inline delay overrides any CSS class delay
+    el.style.transitionDelay = (i * stepMs / 1000).toFixed(2) + 's';
+  });
+}
+
+// Per-element staggered groups — each comes in one after another
+staggerReveal('.pcard',    110); // service cards: 0ms, 110ms, 220ms, 330ms…
+staggerReveal('.wcard',    130); // why cards
+staggerReveal('.tmem',     120); // team members
+staggerReveal('.faq-item', 110); // faq rows
+staggerReveal('.fitem',    100); // feature items
+staggerReveal('.tcard',    100); // testimonial cards
+
+// Section headers and layout panels — simple single reveal, no stagger
+function simpleReveal(selector){
+  document.querySelectorAll(selector).forEach(el => {
+    el.classList.add('reveal');
+    el.style.transitionDelay = '0s';
+  });
+}
+[
+  '.practice-hdr', '.team-hdr', '.testi-hdr', '.faq-hdr',
+  '.why-left', '.why-grid',
+  '.features-left', '.flist',
+  '.contact-left', '.contact-right',
+  '.cta-box'
+].forEach(simpleReveal);
+
+// Also reveal about section children
+document.querySelectorAll('.about-inner .pill-b, .about-inner h2, .about-inner .about-text').forEach((el, i) => {
+  el.classList.add('reveal');
+  el.style.transitionDelay = (i * 0.12).toFixed(2) + 's';
+});
+
+// The observer — fires once element enters viewport
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target); // only animate once
+    }
+  });
+}, {
+  threshold:   0.07,
+  rootMargin: '0px 0px -24px 0px'
+});
+
+// Observe all reveal elements except hero (handled by preloader)
+// On mobile: show all immediately, no waiting for scroll
+if(window.innerWidth <= 768){
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => {
+    if(!el.closest('.hero')) revealObs.observe(el);
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════
+   7. COUNTER ANIMATION — stats count up on enter
+══════════════════════════════════════════════════════════════ */
+const statDefs = [{t:500,s:'+'},{t:15,s:'+'}];
+let counted = false;
+
+new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(!e.isIntersecting || counted) return;
+    counted = true;
+    document.querySelectorAll('.astat-value').forEach((el, i) => {
+      const def = statDefs[i];
+      if(!def) return; // skip non-numeric stats
+      const {t, s} = def;
+      let cur = 0;
+      const step = t / 60;
+      const iv = setInterval(() => {
+        cur = Math.min(cur + step, t);
+        el.textContent = Math.round(cur) + s;
+        if(cur >= t) clearInterval(iv);
+      }, 22);
+    });
+  });
+}, {threshold: 0.5}).observe(document.querySelector('.astat') || document.body);
+
+/* ══════════════════════════════════════════════════════════════
+   8. CURSOR GLOW — gold glow on dark sections, desktop only
+══════════════════════════════════════════════════════════════ */
+const glowEl = document.getElementById('cglow');
+let glowOn = false;
+window.addEventListener('mousemove', e => {
+  if(window.innerWidth <= 768 || !glowEl) return;
+  glowEl.style.left = e.clientX + 'px';
+  glowEl.style.top  = e.clientY + 'px';
+  const inDark = ['.hero','#team','.faq'].some(sel => {
+    const sec = document.querySelector(sel);
+    if(!sec) return false;
+    const r = sec.getBoundingClientRect();
+    return e.clientY >= r.top && e.clientY <= r.bottom;
+  });
+  if(inDark !== glowOn){
+    glowOn = inDark;
+    glowEl.style.opacity = inDark ? '1' : '0';
+  }
+}, {passive: true});
+
+/* ══════════════════════════════════════════════════════════════
+   9. BUTTON RIPPLE — click effect
+══════════════════════════════════════════════════════════════ */
+document.querySelectorAll('.btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    const r    = document.createElement('span');
+    r.className = 'ripple-el';
+    const rect  = btn.getBoundingClientRect();
+    const size  = Math.max(rect.width, rect.height);
+    r.style.cssText = [
+      `width:${size}px`,
+      `height:${size}px`,
+      `left:${e.clientX - rect.left - size / 2}px`,
+      `top:${e.clientY - rect.top - size / 2}px`
+    ].join(';');
+    btn.appendChild(r);
+    setTimeout(() => r.remove(), 650);
+  });
+});
+
+/* ══════════════════════════════════════════════════════════════
+   10. IMAGE FADE IN — non-hero images only
+       Hero images handled by preloader dismiss
+══════════════════════════════════════════════════════════════ */
+document.querySelectorAll('img').forEach(img => {
+  if(img.closest('.hero-img')) return; // skip hero images
+  img.classList.add('fi');
+  if(img.complete && img.naturalWidth > 0){
+    img.classList.add('loaded');
+  } else {
+    img.addEventListener('load', () => img.classList.add('loaded'));
+  }
+});
+
+/* ══════════════════════════════════════════════════════════════
+   11. BACK TO TOP
+══════════════════════════════════════════════════════════════ */
+const btBtn = document.querySelector('.footer-back-top');
+if(btBtn) btBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+/* ══════════════════════════════════════════════════════════════
+   12. FAQ ACCORDION — smooth open/close
+══════════════════════════════════════════════════════════════ */
+function toggleFaq(btn){
+  const item   = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   13. MOBILE NAV DRAWER
+══════════════════════════════════════════════════════════════ */
+const burgerEl = document.getElementById('burger');
+const drawerEl = document.getElementById('drawer');
+burgerEl.addEventListener('click', () => {
+  const open = drawerEl.classList.toggle('is-open');
+  burgerEl.classList.toggle('is-open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+drawerEl.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    drawerEl.classList.remove('is-open');
+    burgerEl.classList.remove('is-open');
+    document.body.style.overflow = '';
+  });
+});
+
+/* ══════════════════════════════════════════════════════════════
+   14. TESTIMONIALS — Pure RAF pixel scroll, no stepping
+   Continuous, smooth, infinite loop.
+   Desktop: ~48px/s showing 2+ cards
+   Mobile:  ~36px/s showing 1 card
+   Pause on hover. Drag to scrub.
+══════════════════════════════════════════════════════════════ */
+(function(){
+  const wrap  = document.querySelector('.testi-slider-wrap');
+  const track = document.getElementById('slider');
+  if(!wrap || !track) return;
+
+  // Clone cards: 3 full sets for seamless loop
+  const origCards = Array.from(track.children);
+  const N = origCards.length;
+  origCards.forEach(c => track.appendChild(c.cloneNode(true)));
+  origCards.forEach(c => track.appendChild(c.cloneNode(true)));
+
+  // Flat flex layout, no transitions on track
+  track.style.cssText = [
+    'display:flex',
+    'transition:none',
+    'will-change:transform',
+    'backface-visibility:hidden'
+  ].join(';');
+
+  const isMob = () => window.innerWidth <= 768;
+
+  function cardWidth(){
+    return isMob()
+      ? wrap.offsetWidth * 0.85 + 18
+      : wrap.offsetWidth * 0.47 + 18;
+  }
+
+  function resizeCards(){
+    const cw = cardWidth() - 18;
+    Array.from(track.children).forEach(c => {
+      c.style.flex       = `0 0 ${cw}px`;
+      c.style.minWidth   = `${cw}px`;
+      c.style.maxWidth   = `${cw}px`;
+      c.style.marginRight = '18px';
+    });
+  }
+  resizeCards();
+
+  const DESK = 48; // px per second
+  const MOB  = 36;
+
+  let posX    = 0;
+  let lastTs  = null;
+  let paused  = false;
+  let isDrag  = false;
+  let dragX0  = 0;
+  let dragP0  = 0;
+
+  function loopW(){ return N * cardWidth(); }
+
+  function wrap_pos(p){
+    const lw = loopW();
+    return ((p % lw) + lw) % lw;
+  }
+
+  function tick(ts){
+    if(!lastTs) lastTs = ts;
+    const dt = Math.min((ts - lastTs) / 1000, 0.05); // cap dt to avoid big jumps
+    lastTs = ts;
+
+    if(!paused && !isDrag){
+      posX = wrap_pos(posX + (isMob() ? MOB : DESK) * dt);
+    }
+
+    track.style.transform = `translateX(-${posX}px)`;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  // Pause on hover
+  wrap.addEventListener('mouseenter', () => { paused = true;  lastTs = null; });
+  wrap.addEventListener('mouseleave', () => { paused = false; lastTs = null; });
+
+  // Prev / Next buttons
+  document.getElementById('tNext').addEventListener('click', () => {
+    posX = wrap_pos(posX + cardWidth()); lastTs = null;
+  });
+  document.getElementById('tPrev').addEventListener('click', () => {
+    posX = wrap_pos(posX - cardWidth()); lastTs = null;
+  });
+
+  // Mouse drag
+  wrap.addEventListener('mousedown', e => {
+    isDrag = true; dragX0 = e.clientX; dragP0 = posX;
+    wrap.style.cursor = 'grabbing'; e.preventDefault();
+  });
+  window.addEventListener('mousemove', e => {
+    if(!isDrag) return;
+    posX = wrap_pos(dragP0 + (dragX0 - e.clientX));
+  });
+  window.addEventListener('mouseup', () => {
+    if(!isDrag) return;
+    isDrag = false; wrap.style.cursor = 'grab'; lastTs = null;
+  });
+
+  // Touch drag
+  wrap.addEventListener('touchstart', e => {
+    isDrag = true; dragX0 = e.touches[0].clientX; dragP0 = posX;
+  }, {passive: true});
+  wrap.addEventListener('touchmove', e => {
+    if(!isDrag) return;
+    posX = wrap_pos(dragP0 + (dragX0 - e.touches[0].clientX));
+  }, {passive: true});
+  wrap.addEventListener('touchend', () => {
+    isDrag = false; lastTs = null;
+  });
+
+  let rzTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(rzTimer);
+    rzTimer = setTimeout(() => { resizeCards(); lastTs = null; }, 150);
+  });
+})();
+</script>
+</body>
+</html>
